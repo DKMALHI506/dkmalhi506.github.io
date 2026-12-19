@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeeae1">
+<meta name="description" content="Dileep Kumar Malhi — software developer and researcher working across Python, machine learning, NLP and LLM applications. Based in Paris, France.">
+<title>Dileep Kumar Malhi — Developer & Researcher</title>
+<style>
+:root{
+ --paper:#eeeae1;--paper2:#e4e0d5;--ink:#20241f;--muted:#697066;--line:#c8c8bc;
+ --green:#294b3b;--green2:#d5dfd4;--orange:#c56b43;--white:#f8f6f0;
+ --sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:var(--orange)}
+button,input,textarea{font:inherit}
+.wrap{width:min(1160px,calc(100% - 64px));margin:auto}
+.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10}
+.brand{font:700 13px var(--mono);letter-spacing:-.04em}.brand span{color:var(--orange)}
+.nav{display:flex;gap:26px;align-items:center;font-size:12px;color:var(--muted)}
+.nav a{transition:color .2s}.nav .contact-link{border:1px solid var(--ink);padding:9px 13px;color:var(--ink)}
+.menu-btn{display:none;background:none;border:0;font:12px var(--mono)}
+.hero{min-height:670px;padding:94px 0 80px;display:grid;grid-template-columns:1.4fr .6fr;gap:54px;align-items:center;position:relative}
+.hero:before{content:"";position:absolute;inset:30px -12vw 30px 42%;z-index:0;pointer-events:none;opacity:.34;background-image:linear-gradient(#a9b0a4 1px,transparent 1px),linear-gradient(90deg,#a9b0a4 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(90deg,transparent,#000 35%,transparent)}
+.hero-copy,.hero-aside{position:relative;z-index:1}
+.eyebrow,.kicker{font:11px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--green)}
+.hero h1{font-size:clamp(58px,8.5vw,110px);line-height:.88;letter-spacing:-.09em;font-weight:620;margin:28px 0 30px;max-width:850px}
+.hero h1 em{font-family:var(--serif);font-weight:400;color:var(--green);letter-spacing:-.075em}
+.intro{font-size:17px;max-width:620px;color:#444940;line-height:1.7}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:13px 17px;font-size:12px;font-weight:650;border:1px solid var(--ink);transition:transform .22s,background .22s,color .22s}
+.btn:hover{transform:translateY(-3px)}.btn.primary{background:var(--green);color:var(--white);border-color:var(--green)}.btn.secondary{background:transparent}
+.hero-aside{border-left:1px solid var(--line);padding:8px 0 8px 26px;margin-top:40px}
+.availability{display:inline-flex;align-items:center;gap:9px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin-bottom:30px}
+.dot{width:7px;height:7px;border-radius:50%;background:#648a62;box-shadow:0 0 0 4px #648a6224;animation:pulse 2.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #648a6200}}
+.aside-label{font:10px var(--mono);text-transform:uppercase;color:var(--muted);letter-spacing:.1em;margin-bottom:6px}
+.aside-value{font-size:14px;margin-bottom:22px}
+.orbit{width:116px;height:116px;border:1px solid #aeb8a9;border-radius:50%;position:relative;margin:25px 0 10px 10px;animation:rotate 18s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #c0c6b9;border-radius:50%;inset:13px}
+.orbit:after{inset:28px;border-color:#8fa18e}
+.orbit-dot{position:absolute;width:10px;height:10px;background:var(--orange);border-radius:50%;top:9px;left:77px;box-shadow:0 0 0 6px #c56b431c}
+.orbit-core{position:absolute;inset:47px;border-radius:50%;background:var(--green)}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.ticker{background:var(--green);color:#e9eee7;padding:15px 0;overflow:hidden}
+.ticker-track{display:flex;width:max-content;animation:marquee 35s linear infinite}
+.ticker-set{display:flex;align-items:center;gap:35px;padding-right:35px;white-space:nowrap;font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.ticker b{color:#d58b63;font-weight:400}@keyframes marquee{to{transform:translateX(-50%)}}
+.section{padding:94px 0;border-bottom:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:190px 1fr;gap:36px;margin-bottom:45px}
+.section-no{font:11px var(--mono);color:var(--orange);letter-spacing:.1em}
+.section-title{font-size:clamp(30px,4vw,47px);line-height:1.05;letter-spacing:-.06em;font-weight:560;margin:0;max-width:760px}
+.section-sub{font-size:14px;color:var(--muted);max-width:570px;margin:14px 0 0}
+.project-list{border-top:1px solid var(--line)}
+.project{display:grid;grid-template-columns:65px minmax(0,1fr) 190px;gap:24px;padding:31px 0;border-bottom:1px solid var(--line);align-items:start;transition:padding .25s}
+.project:hover{padding-left:9px}
+.project-index{font:11px var(--mono);color:var(--orange);padding-top:7px}
+.project-main h3{font-size:26px;letter-spacing:-.045em;font-weight:560;margin:0 0 10px}
+.project-main p{margin:0;color:#555b52;font-size:14px;max-width:700px}
+.project-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}
+.tag{font:10px var(--mono);border:1px solid #c5c6b9;padding:5px 8px;color:#4f594e}
+.project-side{font:10px var(--mono);color:var(--muted);text-align:right;padding-top:7px}
+.project-side a{display:inline-block;margin-top:16px;color:var(--green);border-bottom:1px solid #8a9a8b;padding-bottom:3px}
+.project-side .status{display:block;color:var(--orange);text-transform:uppercase;letter-spacing:.06em}
+.case-note{margin-top:15px;font-size:12px;color:#687064}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.copy-large{font:clamp(24px,3vw,35px)/1.25 var(--serif);letter-spacing:-.035em;max-width:540px;margin:0}
+.copy-small{font-size:14px;color:#565c53;max-width:550px;margin:0 0 15px}
+.fact-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.fact{background:var(--paper);padding:18px 20px}.fact strong{display:block;font:22px var(--serif);color:var(--green);font-weight:400}.fact span{font:10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.experience{border-top:1px solid var(--line)}
+.exp-row{display:grid;grid-template-columns:190px 1fr 145px;gap:30px;padding:24px 0;border-bottom:1px solid var(--line)}
+.exp-date{font:11px var(--mono);color:var(--muted)}
+.exp-role{font-size:17px;font-weight:620;margin-bottom:4px}
+.exp-org{font-size:13px;color:var(--green)}
+.exp-detail{font-size:13px;color:#5a6057;margin-top:9px;max-width:700px}
+.exp-type{text-align:right;font:10px var(--mono);color:var(--muted);text-transform:uppercase}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.skill{background:var(--paper);padding:21px 18px;min-height:155px;transition:background .2s}.skill:hover{background:#e5e8df}
+.skill h3{font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin:0 0 17px}
+.skill p{font-size:13px;color:#51584e;line-height:1.9;margin:0}
+.education{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.edu-card{background:var(--paper2);padding:25px 26px;min-height:185px;position:relative;overflow:hidden}
+.edu-card:after{content:"";position:absolute;width:90px;height:90px;border:1px solid #c4c6b9;border-radius:50%;right:-25px;bottom:-38px}
+.edu-card .year{font:11px var(--mono);color:var(--orange)}
+.edu-card h3{font-size:20px;letter-spacing:-.035em;margin:19px 0 5px;font-weight:560}
+.edu-card p{font-size:13px;color:#5b6158;margin:0}
+.research-note{padding:25px 0 0;color:#565c53;font-size:13px;max-width:760px}
+.contact{background:var(--green);color:var(--white);padding:78px 0 38px;position:relative;overflow:hidden}
+.contact:after{content:"";position:absolute;width:440px;height:440px;border:1px solid #ffffff20;border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05;pointer-events:none}
+.contact .kicker{color:#d6a17f}
+.contact h2{font-size:clamp(43px,7vw,82px);letter-spacing:-.075em;line-height:.94;font-weight:560;max-width:760px;margin:22px 0 20px;position:relative;z-index:1}
+.contact h2 em{font-family:var(--serif);font-weight:400;color:#d9b29a}
+.contact-intro{font-size:14px;color:#d5ded6;max-width:510px;margin-bottom:35px}
+.contact-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;position:relative;z-index:1}
+.contact-links{display:flex;flex-direction:column;align-items:flex-start;gap:15px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.contact-links a{border-bottom:1px solid #8da092;padding-bottom:5px}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+.field label{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d5ded6}
+.field input,.field textarea{width:100%;border:1px solid #789081;background:#ffffff0b;color:white;padding:13px 14px;border-radius:0;outline:none}
+.field input:focus,.field textarea:focus{border-color:#e3b18e}
+.field textarea{min-height:115px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#b4c1b6}
+.form-submit{grid-column:1/-1;justify-self:start;background:var(--paper);color:var(--green);border:1px solid var(--paper);padding:13px 17px;font-size:12px;font-weight:650;cursor:pointer;transition:transform .2s}
+.form-submit:hover{transform:translateY(-2px)}
+.form-hint{grid-column:1/-1;font-size:11px;color:#c5d0c6;margin:0}
+.footer{display:flex;justify-content:space-between;gap:20px;padding-top:55px;font:10px var(--mono);color:#bdc9bf;text-transform:uppercase;letter-spacing:.06em;position:relative;z-index:1}
+.backtop{color:#e5c4ad}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.cursor-glow{position:fixed;width:220px;height:220px;left:0;top:0;border-radius:50%;background:radial-gradient(circle,#9eb29a26,transparent 68%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+@media(hover:hover) and (pointer:fine){body:hover .cursor-glow{opacity:1}}
+@media(max-width:780px){
+ .wrap{width:min(100% - 38px,620px)}.topbar{height:64px}.nav{gap:14px}.nav a:not(.contact-link){display:none}
+ .hero{min-height:auto;padding:75px 0 62px;grid-template-columns:1fr;gap:28px}.hero h1{font-size:clamp(58px,15vw,91px)}
+ .hero-aside{border-left:0;border-top:1px solid var(--line);padding:20px 0 0;margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+ .availability{grid-column:1/-1;margin-bottom:17px}.aside-value{margin-bottom:14px}.orbit{position:absolute;right:4px;bottom:0;transform:scale(.75);transform-origin:bottom right}
+ .section{padding:68px 0}.section-head{grid-template-columns:1fr;gap:12px;margin-bottom:32px}
+ .project{grid-template-columns:30px 1fr;gap:12px}.project-side{grid-column:2;text-align:left;padding-top:0}
+ .two-col{grid-template-columns:1fr;gap:25px}.exp-row{grid-template-columns:1fr;gap:7px}.exp-type{text-align:left}
+ .skills-grid{grid-template-columns:1fr 1fr}.education{grid-template-columns:1fr}.contact-layout{grid-template-columns:1fr;gap:35px}
+ .footer{flex-direction:column;padding-top:38px}
+}
+@media(max-width:480px){.skills-grid{grid-template-columns:1fr 1fr}.contact-form{grid-template-columns:1fr}.field.full,.form-submit,.form-hint{grid-column:1}.fact-strip{grid-template-columns:1fr}.fact{padding:13px 17px}.project-main h3{font-size:23px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.cursor-glow{display:none}}
+</style>
+</head>
+<body>
+<div class="cursor-glow" aria-hidden="true"></div>
+<header class="wrap topbar">
+ <a class="brand" href="#top" aria-label="Dileep Kumar Malhi home">DKM<span>.</span></a>
+ <nav class="nav" aria-label="Main navigation">
+  <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a><a href="#contact" class="contact-link">Contact ↗</a>
+ </nav>
+</header>
+<main id="top">
+<section class="wrap hero">
+ <div class="hero-copy">
+  <div class="eyebrow">Software developer · Researcher · Paris, France</div>
+  <h1>Dileep Kumar<br><em>Malhi.</em></h1>
+  <p class="intro">I build software around language, data and machine learning. My work moves between Python engineering, NLP research and applications that make complex information easier to work with.</p>
+  <div class="hero-actions">
+   <a class="btn primary" href="#work">See selected work <span>↘</span></a>
+   <a class="btn secondary" href="https://github.com/DKMALHI506" target="_blank" rel="noreferrer">GitHub ↗</a>
+   <a class="btn secondary" href="https://www.linkedin.com/in/dileepkumarmalhi/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+  </div>
+ </div>
+ <aside class="hero-aside">
+  <div class="availability"><span class="dot"></span> Targeting M2 internship · March 2027</div>
+  <div><div class="aside-label">Current studies</div><div class="aside-value">MSc AI & Society<br>PSL University</div></div>
+  <div><div class="aside-label">Working interests</div><div class="aside-value">Python · NLP · ML<br>LLM applications</div></div>
+  <div><div class="aside-label">Location</div><div class="aside-value">Paris, France</div></div>
+  <div class="orbit" aria-hidden="true"><i class="orbit-dot"></i><i class="orbit-core"></i></div>
+ </aside>
+</section>
+<div class="ticker" aria-label="Areas of work"><div class="ticker-track">
+ <div class="ticker-set"><span>Python <b>✳</b></span><span>Machine learning <b>✳</b></span><span>Natural language processing <b>✳</b></span><span>Backend engineering <b>✳</b></span><span>Research <b>✳</b></span><span>LLM applications <b>✳</b></span></div>
+ <div class="ticker-set" aria-hidden="true"><span>Python <b>✳</b></span><span>Machine learning <b>✳</b></span><span>Natural language processing <b>✳</b></span><span>Backend engineering <b>✳</b></span><span>Research <b>✳</b></span><span>LLM applications <b>✳</b></span></div>
+</div></div>
+
+<section class="wrap section" id="work">
+ <div class="section-head reveal"><div class="section-no">01 / Selected work</div><div><h2 class="section-title">Projects built to answer real questions.</h2><p class="section-sub">A mix of research and hands-on software. Each entry describes the work honestly, including projects still under development.</p></div></div>
+ <div class="project-list">
+  <article class="project reveal"><div class="project-index">01</div><div class="project-main"><h3>LLMScope</h3><p>A work-in-progress platform for inspecting LLM applications. The goal is to make each request traceable: what ran, how long it took, what it cost, and where an evaluation or incident needs attention. Current work includes API access control, prompt versioning and the data layer.</p><div class="project-meta"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">OpenTelemetry</span><span class="tag">Docker</span></div><div class="case-note">My focus: API design, persistence, request tracing and evaluation workflow.</div></div><div class="project-side"><span class="status">In progress</span>Observability / backend</div></article>
+  <article class="project reveal"><div class="project-index">02</div><div class="project-main"><h3>KnowledgeHub-AI</h3><p>A PDF question-answering application. Users upload documents, the app extracts and splits their content, creates embeddings, retrieves relevant passages with FAISS and sends that context to a language model to form an answer.</p><div class="project-meta"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">FAISS</span><span class="tag">Hugging Face</span><span class="tag">Groq</span></div><div class="case-note">My focus: document ingestion, chunking, vector retrieval and answer generation.</div></div><div class="project-side"><span class="status">Built</span><a href="https://github.com/DKMALHI506/KnowledgeHub-AI" target="_blank" rel="noreferrer">View repository ↗</a></div></article>
+  <article class="project reveal"><div class="project-index">03</div><div class="project-main"><h3>Protocol Impact Auditor</h3><p>An API-based project exploring structured review of protocol information. I worked on request handling, validation, test coverage and developer-facing API documentation, with an emphasis on predictable behaviour rather than a demo-only interface.</p><div class="project-meta"><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">Pytest</span><span class="tag">OpenAPI</span></div><div class="case-note">My focus: endpoint behaviour, input validation, tests and API usability.</div></div><div class="project-side"><span class="status">Development</span>API / validation</div></article>
+  <article class="project reveal"><div class="project-index">04</div><div class="project-main"><h3>Occupational representations from job-offer skills</h3><p>Research on representing occupations through skills described in job offers. The work combined Sentence-BERT embeddings and SymNMF to explore occupational similarities using JOCAS data.</p><div class="project-meta"><span class="tag">Sentence-BERT</span><span class="tag">SymNMF</span><span class="tag">NLP</span><span class="tag">JOCAS</span></div><div class="case-note">Research internship at Paris Dauphine–PSL, February–May 2026.</div></div><div class="project-side"><span class="status">Research</span>Paris Dauphine–PSL</div></article>
+ </div>
+</section>
+
+<section class="wrap section" id="about">
+ <div class="section-head reveal"><div class="section-no">02 / About</div><div><h2 class="section-title">Curious about the details. Serious about making things work.</h2></div></div>
+ <div class="two-col reveal">
+  <p class="copy-large">I started with a Computer Science degree, moved into teaching and research, and now spend much of my time building and understanding software systems.</p>
+  <div>
+   <p class="copy-small">I enjoy the full path from a problem to a working implementation: understanding the data, choosing an approach, writing the code, exposing it through an API and testing whether the result behaves as expected.</p>
+   <p class="copy-small">My research experience introduced me to questions that do not have a one-line answer. At Dauphine–PSL, I worked on representing occupations from the skills found in job offers. That meant working with real datasets, embeddings and matrix factorisation, and thinking carefully about what a representation can and cannot tell us.</p>
+   <p class="copy-small">Alongside my technical work, I am studying AI & Society at PSL University on the Governance track. It gives me a broader view of how technical systems are assessed and used. I still want my work to stay grounded in implementation.</p>
+   <p class="copy-small">I value readable code, clear reasoning and honest documentation. I am comfortable learning unfamiliar tools, asking questions and improving a solution through testing and iteration.</p>
+  </div>
+ </div>
+ <div class="fact-strip reveal">
+  <div class="fact"><strong>Paris</strong><span>Based in France</span></div>
+  <div class="fact"><strong>2027</strong><span>Master's graduation target</span></div>
+  <div class="fact"><strong>March 2027</strong><span>Internship start target</span></div>
+ </div>
+</section>
+
+<section class="wrap section" id="experience">
+ <div class="section-head reveal"><div class="section-no">03 / Experience</div><div><h2 class="section-title">Experience across research and teaching.</h2><p class="section-sub">Work that strengthened both my technical foundations and the way I explain complex ideas.</p></div></div>
+ <div class="experience">
+  <div class="exp-row reveal"><div class="exp-date">FEB — MAY 2026</div><div><div class="exp-role">Research Intern · NLP / Machine Learning</div><div class="exp-org">Paris Dauphine–PSL University · Paris, France</div><div class="exp-detail">Worked on geometrical representations of occupations from the skill content of job offers. Used Sentence-BERT embeddings and SymNMF with JOCAS data, contributing to the exploration of a 20-dimensional occupational space.</div></div><div class="exp-type">Research</div></div>
+  <div class="exp-row reveal"><div class="exp-date">NOV 2023 — AUG 2024</div><div><div class="exp-role">Teaching Assistant · Artificial Intelligence</div><div class="exp-org">University of Sindh · Mirpurkhas Campus, Pakistan</div><div class="exp-detail">Supported AI teaching and helped more than 50 students work through technical concepts and course material. Developed experience explaining technical topics clearly and patiently.</div></div><div class="exp-type">Teaching</div></div>
+ </div>
+</section>
+
+<section class="wrap section" id="toolkit">
+ <div class="section-head reveal"><div class="section-no">04 / Toolkit</div><div><h2 class="section-title">Tools I have used to get work done.</h2><p class="section-sub">Grouped by the kind of work they support, not by how many logos fit on a page.</p></div></div>
+ <div class="skills-grid reveal">
+  <div class="skill"><h3>Languages</h3><p>Python<br>SQL</p></div>
+  <div class="skill"><h3>ML & language</h3><p>PyTorch<br>Scikit-learn<br>Sentence-BERT<br>Embeddings</p></div>
+  <div class="skill"><h3>Applications</h3><p>FastAPI<br>Streamlit<br>RAG pipelines<br>LLM APIs</p></div>
+  <div class="skill"><h3>Data & infrastructure</h3><p>PostgreSQL<br>FAISS<br>Docker<br>Redis</p></div>
+ </div>
+</section>
+
+<section class="wrap section" id="education">
+ <div class="section-head reveal"><div class="section-no">05 / Education</div><div><h2 class="section-title">The foundation behind the work.</h2></div></div>
+ <div class="education reveal">
+  <article class="edu-card"><div class="year">2025 — 2027</div><h3>MSc, AI & Society</h3><p>PSL University · Paris, France<br>Governance track</p></article>
+  <article class="edu-card"><div class="year">UNDERGRADUATE</div><h3>Bachelor’s in Computer Science</h3><p>University of Sindh · Jamshoro, Pakistan</p></article>
+ </div>
+ <p class="research-note reveal"><strong>Research interests:</strong> natural language processing, representation learning, machine learning applications, evaluation of language-model systems and the practical governance of deployed software.</p>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+ <div class="wrap">
+  <div class="kicker">06 / Contact</div>
+  <h2>Let's talk about<br>what comes <em>next.</em></h2>
+  <p class="contact-intro">I am interested in M2 internship opportunities starting March 2027, particularly around Python engineering, NLP, machine learning and LLM applications. If my work is relevant to your team, I would be glad to hear from you.</p>
+  <div class="contact-layout">
+   <div class="contact-links">
+    <a href="https://www.linkedin.com/in/dileepkumarmalhi/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    <a href="https://github.com/DKMALHI506" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/dileepkumarmalhi/" target="_blank" rel="noreferrer">Contact via LinkedIn ↗</a>
+   </div>
+   <form class="contact-form" id="contactForm">
+    <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Name" required></div>
+    <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required></div>
+    <div class="field full"><label for="subject">Subject</label><input id="subject" name="subject" placeholder="Internship / project / introduction" required></div>
+    <div class="field full"><label for="message">Message</label><textarea id="message" name="message" placeholder="Hi Dileep, I came across your work..." required></textarea></div>
+    <button class="form-submit" type="submit">Prepare email ↗</button>
+    <p class="form-hint">This opens your email app with the message prepared. It does not send anything automatically.</p>
+   </form>
+  </div>
+  <div class="footer"><span>© 2026 Dileep Kumar Malhi</span><span>Built with HTML, CSS & JavaScript</span><a class="backtop" href="#top">Back to top ↑</a></div>
+ </div>
+</footer>
+<script>
+const form=document.getElementById('contactForm');
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const data=new FormData(form);
+ const recipient=''; // Add your professional email address here before publishing.
+ const subject=encodeURIComponent(data.get('subject'));
+ const body=encodeURIComponent(`Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`);
+ if(!recipient){alert('The form is not connected to a message service yet. Please contact Dileep through LinkedIn using the link on this page.');return;}
+ window.location.href=`mailto:${recipient}?subject=${subject}&body=${body}`;
+});
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const glow=document.querySelector('.cursor-glow');
+window.addEventListener('pointermove',e=>{if(matchMedia('(hover:hover) and (pointer:fine)').matches){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';}},{passive:true});
+</script>
+</body>
+</html>
